@@ -518,6 +518,8 @@ html:has(.inquiry[open]) { overflow: hidden; }
 .inquiry-status:empty { display: none; }
 .inquiry-status.is-error { padding: 13px 16px; border-radius: 10px; border: 1px solid var(--blue-100); background: var(--blue-50); color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.55; }
 .inquiry-form > .pill { justify-content: center; }
+.inquiry .only-mail, .inquiry[data-mode="mail"] .only-project { display: none; }
+.inquiry[data-mode="mail"] .only-mail { display: revert; }
 
 /* ---------- 반응형 ---------- */
 @media (max-width: 1180px) {

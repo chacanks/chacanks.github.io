@@ -654,10 +654,10 @@
         <h2 id="contact-title" class="reveal">만들고 싶은 시스템이 있으신가요?</h2>
         <p class="contact-lead reveal">기획서나 정리된 자료가 없어도 괜찮습니다. 업무 흐름만 들려주시면 꼭 필요한 기능부터 시작할 방법을 함께 찾겠습니다.</p>
         <div class="contact-mail reveal" data-user="kangsun.lee" data-domain="bareun.io">
-          <a class="mail-address" href="#contact" data-inquiry><noscript>kangsun.lee [at] bareun.io</noscript></a>
+          <a class="mail-address" href="#contact" data-inquiry="mail"><noscript>kangsun.lee [at] bareun.io</noscript></a>
           <div class="mail-actions">
             <a class="pill pill-white" href="#contact" data-inquiry>문의하기<i class="arr" aria-hidden="true"></i></a>
-            <a class="pill pill-line mail-send" href="#contact" data-inquiry>메일 보내기</a>
+            <a class="pill pill-line mail-send" href="#contact" data-inquiry="mail">메일 보내기</a>
             <button class="pill pill-line mail-copy" type="button">주소 복사</button>
           </div>
           <p class="contact-hint">문의하기 페이지나 메일로 회사명, 하시는 업무, 필요한 시스템을 간단히 적어 주시면 더 빠르게 답변드릴 수 있습니다.</p>
@@ -699,19 +699,19 @@
     <!-- data-access-key: 폼 전송 서비스(Web3Forms)에서 발급받은 키. 비어 있으면 전송하지 않습니다. -->
     <form class="inquiry-form" action="https://api.web3forms.com/submit" method="post" data-access-key="6cc47dd6-0018-4612-9ccd-8fcff041f2dd">
       <div class="inquiry-head">
-        <h2 id="inquiry-title">프로젝트 문의</h2>
+        <h2 id="inquiry-title"><span class="only-project">프로젝트 문의</span><span class="only-mail">메일 보내기</span></h2>
         <button class="inquiry-close" type="button" aria-label="닫기">×</button>
       </div>
-      <p class="inquiry-lead">간단히 적어 주시면 확인 후 답변드리겠습니다.</p>
-      <label class="inquiry-field inquiry-half">회사명<input type="text" name="company" autocomplete="organization" required autofocus></label>
-      <label class="inquiry-field inquiry-half">담당자 이름<input type="text" name="name" autocomplete="name" required></label>
+      <p class="inquiry-lead"><span class="only-project">간단히 적어 주시면 확인 후 답변드리겠습니다.</span><span class="only-mail">편하게 적어 보내 주세요. 확인 후 답장드리겠습니다.</span></p>
+      <label class="inquiry-field inquiry-half only-project">회사명<input type="text" name="company" autocomplete="organization" required autofocus></label>
+      <label class="inquiry-field inquiry-half"><span class="only-project">담당자 이름</span><span class="only-mail">이름</span><input type="text" name="name" autocomplete="name" required></label>
       <label class="inquiry-field inquiry-half">이메일<input type="email" name="email" autocomplete="email" required></label>
-      <label class="inquiry-field inquiry-half">전화번호 (선택)<input type="tel" name="phone" autocomplete="tel"></label>
-      <label class="inquiry-field">문의 내용<textarea name="message" rows="5" placeholder="하시는 업무, 필요한 시스템, 희망 일정을 적어 주세요." required></textarea></label>
+      <label class="inquiry-field inquiry-half only-project">전화번호 (선택)<input type="tel" name="phone" autocomplete="tel"></label>
+      <label class="inquiry-field"><span class="only-project">문의 내용</span><span class="only-mail">내용</span><textarea name="message" rows="5" placeholder="하시는 업무, 필요한 시스템, 희망 일정을 적어 주세요." data-ph-project="하시는 업무, 필요한 시스템, 희망 일정을 적어 주세요." data-ph-mail="궁금한 점이나 하고 싶은 말씀을 자유롭게 적어 주세요." required></textarea></label>
       <input class="inquiry-hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="inquiry-agree"><input type="checkbox" name="agree" required><span>문의 답변을 위해 회사명, 이름, 이메일, 전화번호를 수집·이용하는 데 동의합니다.</span></label>
+      <label class="inquiry-agree"><input type="checkbox" name="agree" required><span class="only-project">문의 답변을 위해 회사명, 이름, 이메일, 전화번호를 수집·이용하는 데 동의합니다.</span><span class="only-mail">답장을 위해 이름, 이메일을 수집·이용하는 데 동의합니다.</span></label>
       <p class="inquiry-status" role="status" aria-live="polite"></p>
-      <button class="pill pill-blue" type="submit">문의 보내기<i class="arr" aria-hidden="true"></i></button>
+      <button class="pill pill-blue" type="submit"><span class="only-project">문의 보내기</span><span class="only-mail">메일 보내기</span><i class="arr" aria-hidden="true"></i></button>
     </form>
   </dialog>
 

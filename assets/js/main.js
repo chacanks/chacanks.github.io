@@ -140,7 +140,7 @@
       var fa = document.createElement('a');
       fa.href = 'mailto:' + address;
       fa.textContent = address;
-      fa.setAttribute('data-inquiry', '');
+      fa.setAttribute('data-inquiry', 'mail');
       footMail.appendChild(fa);
     }
 
@@ -171,10 +171,18 @@
     };
 
     document.addEventListener('click', function (e) {
-      if (!e.target.closest('[data-inquiry]')) return;
+      var opener = e.target.closest('[data-inquiry]');
+      if (!opener) return;
       e.preventDefault();
+      // data-inquiry="mail" 이면 간단한 메일 양식, 아니면 프로젝트 문의 양식
+      var isMail = opener.getAttribute('data-inquiry') === 'mail';
+      var el = iform.elements;
+      inquiry.setAttribute('data-mode', isMail ? 'mail' : 'project');
+      el.company.disabled = el.phone.disabled = isMail;
+      el.message.placeholder = el.message.getAttribute(isMail ? 'data-ph-mail' : 'data-ph-project');
       setStatus('');
       inquiry.showModal();
+      (isMail ? el.name : el.company).focus();
     });
     inquiry.addEventListener('click', function (e) { if (e.target === inquiry) inquiry.close(); });
     $('.inquiry-close', inquiry).addEventListener('click', function () { inquiry.close(); });
@@ -186,7 +194,17 @@
       if (!key) { setStatus('문의 접수를 준비하고 있습니다. 메일로 보내 주시면 바로 답변드리겠습니다.' + byMail, true); return; }
       var el = iform.elements;
       // 메일에 표시되는 항목 이름과 순서. replyto 는 답장 받을 주소.
-      var data = {
+      var isMail = inquiry.getAttribute('data-mode') === 'mail';
+      var data = isMail ? {
+        access_key: key,
+        subject: '[메일] ' + el.name.value,
+        from_name: '바른아이오 홈페이지',
+        replyto: el.email.value,
+        '이름': el.name.value,
+        '이메일': el.email.value,
+        '내용': el.message.value,
+        '개인정보 동의': '동의함'
+      } : {
         access_key: key,
         subject: '[프로젝트 문의] ' + el.company.value,
         from_name: '바른아이오 홈페이지',
@@ -207,7 +225,7 @@
           if (!j.success) throw new Error(j.message);
           iform.reset();
           inquiry.close();
-          toast('문의를 보냈습니다. 확인 후 답변드리겠습니다');
+          toast(isMail ? '메일을 보냈습니다. 확인 후 답장드리겠습니다' : '문의를 보냈습니다. 확인 후 답변드리겠습니다');
         })
         .catch(function () { setStatus('지금은 전송이 원활하지 않습니다. 잠시 후 다시 보내시거나 메일로 문의해 주세요.' + byMail, true); })
         .then(function () { isend.disabled = false; });
