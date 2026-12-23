@@ -190,11 +190,11 @@
     iform.addEventListener('submit', function (e) {
       e.preventDefault();
       var byMail = address ? ' (' + address + ')' : '';
-      var key = iform.getAttribute('data-access-key');
+      var isMail = inquiry.getAttribute('data-mode') === 'mail';
+      var key = iform.getAttribute(isMail ? 'data-access-key-mail' : 'data-access-key');
       if (!key) { setStatus('문의 접수를 준비하고 있습니다. 메일로 보내 주시면 바로 답변드리겠습니다.' + byMail, true); return; }
       var el = iform.elements;
       // 메일에 표시되는 항목 이름과 순서. replyto 는 답장 받을 주소.
-      var isMail = inquiry.getAttribute('data-mode') === 'mail';
       var data = isMail ? {
         access_key: key,
         subject: '[메일] ' + el.name.value,
