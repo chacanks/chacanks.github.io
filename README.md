@@ -1,8 +1,8 @@
-# chacanks.github.io
+# [chacanks.github.io](http://chacanks.github.io)
 
 바른아이오 회사 소개 사이트. GitHub Pages로 배포하는 정적 사이트입니다(빌드 도구 없음).
 
-- 주소: https://www.bareun.io/ (`bareun.io` 로 들어와도 `www` 로 자동 이동)
+- 주소: https://www.bareun.io/ (`bareun.io` 는 `www` 로 301 리다이렉트)
 - 저장소: `chacanks/chacanks.github.io`
 
 ## 로컬에서 보기
@@ -37,7 +37,7 @@ CNAME                   커스텀 도메인(www.bareun.io). 지우면 도메인 
 
 ## 문의 폼
 
-서버가 없어서, 문의 폼은 외부 폼 전송 서비스 Web3Forms 를 거쳐 회사 메일로 전달됩니다.
+문의 폼은 외부 폼 전송 서비스 Web3Forms 를 거쳐 회사 메일로 전달됩니다.
 
 - 여는 곳: `data-inquiry` 속성이 붙은 버튼·링크. `SPECODE 시연 문의` 는 SPECODE 사이트로 이동합니다.
 - 폼 위치: `index.html` 맨 아래의 `<dialog id="inquiry">`, 전송 코드는 `assets/js/main.js` 의 "문의 폼(모달)".
